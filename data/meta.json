@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "sources": {
+    "ids.txt": {
+      "url": "https://raw.githubusercontent.com/cjkvi/cjkvi-ids/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+      "sha256": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6"
+    },
+    "order.tsv": {
+      "url": "https://raw.githubusercontent.com/takushun-wu/han-ideographs-stroke-order/9fda75e04642ea9aec17afa0434c91b2fd6a90df/order.tsv",
+      "sha256": "6fd0eb71a25d9e5387702a523df2e14312fd8f853d8a321ed7dc0f1db2c9e169"
+    },
+    "Unihan.zip": {
+      "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+      "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e"
+    }
+  },
+  "counts": {
+    "ids_targets": 85198,
+    "chaizi_chars": 81881,
+    "chaizi_keys": 128019,
+    "chars_without_keys": 3317,
+    "stroke_lines": 29167,
+    "stroke_chars": 28799,
+    "stroke_keys": 27147,
+    "skipped": 368,
+    "ranked_chars": 85106
+  },
+  "rules": {
+    "max_keys_per_char": 32,
+    "max_readings_per_component": 3,
+    "max_components": 16,
+    "max_key_length": 64
+  }
+}

@@ -1,0 +1,20 @@
+# fcitx5-umode addon 描述模板
+#
+# @UMODE_LIBRARY@ 由 scripts/install.sh 在安装时替换为 libumode 的绝对路径
+# （不含 .so 后缀；fcitx5 的 SharedLibraryLoader 会自动补全 FCITX_LIBRARY_SUFFIX）。
+# 之所以用绝对路径：fcitx5 的 StandardPath::Type::Addon 默认只搜索系统 addon 目录，
+# 而 addon 描述文件放在 ~/.local/share/fcitx5/addon 下会优先被读取，
+# 这样无需 sudo 即可安装到用户目录。
+[Addon]
+Name=U Mode
+Name[zh_CN]=U模式
+Name[zh_TW]=U模式
+Comment=U mode: component pinyin and stroke lookup
+Comment[zh_CN]=搜狗风格 U 模式：部件拼音拆字与笔画查字
+Comment[zh_TW]=搜狗風格 U 模式：部件拼音拆字與筆畫查字
+Category=Module
+Version=0.1.0
+Library=@UMODE_LIBRARY@
+Type=SharedLibrary
+OnDemand=False
+Configurable=True

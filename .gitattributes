@@ -1,0 +1,8 @@
+# 统一使用 LF 行尾；二进制/数据压缩包按二进制处理
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+*.gz binary
+*.woff2 binary
+*.so binary

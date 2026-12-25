@@ -13,9 +13,9 @@ PREFIX="${HOME}/.local"
 PURGE=0
 
 usage() {
-    cat <<'EOF'
-用法: scripts/uninstall.sh [选项]
-  --prefix <dir>   安装前缀（默认 $HOME/.local）
+    cat <<EOF
+用法: $(basename "$0") [选项]
+  --prefix <dir>   安装前缀（默认 \$HOME/.local）
   --purge          同时删除用户配置 ~/.config/fcitx5/conf/umode.conf
   -h, --help       显示本帮助
 EOF

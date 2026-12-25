@@ -1,5 +1,6 @@
 # 构建产物
 /build/
+/dist/
 /.cache/
 # Python 缓存
 __pycache__/

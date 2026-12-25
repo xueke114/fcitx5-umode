@@ -8,7 +8,8 @@ fcitx5 拼音 U 模式插件（拆字 + 笔画）。`docs/plan/2026-12-25-umode-
 - 测试：`ctest --test-dir build --output-on-failure`（`test_lookup` 单测 + `test_integration` 隔离进程内集成测试，不碰桌面 fcitx5）
 - 重新生成数据：`uv run --locked scripts/gen_data.py`（数据文件已提交，正常无需运行；改脚本后需同步 `data/README.md`/`NOTICE.md`）
 - 用户级安装：`scripts/install.sh`（装到 `~/.local`，不自动重启 fcitx5）；卸载：`scripts/uninstall.sh [--purge]`
-- 构建依赖：`libfcitx5core-dev`、`fcitx5-modules-dev`（集成测试用）
+- 发布包：`scripts/package_release.sh` 生成 `dist/fcitx5-umode-<版本>-linux-<架构>.tar.gz`（预编译模式约定见 `scripts/install.sh` 文件头）
+- 构建依赖：`libfcitx5core-dev`、`fcitx5-modules-dev`（集成测试用；预编译发布包不需安装）
 
 ## 关键约束 / 坑
 

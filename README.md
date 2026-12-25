@@ -73,7 +73,21 @@ Enabled=True
 
 ## 安装
 
-### 依赖（仅构建时需要）
+### 预编译发布包（普通用户推荐）
+
+到 [Releases](https://gitee.com/zheng-xueke/fcitx5-umode/releases) 下载对应架构的压缩包，解压后直接运行包内脚本即可，**不需要 sudo、cmake、编译器或任何 `-dev` 包**：
+
+```bash
+tar xf fcitx5-umode-*-linux-x86_64.tar.gz
+cd fcitx5-umode-*-linux-x86_64
+./install.sh
+```
+
+运行时只需要系统已有 fcitx5 和 fcitx5 拼音。发布包在 Linux Mint 22.3 / Ubuntu 24.04（fcitx5 5.1.x，x86_64）上构建，其它发行版或 fcitx5 版本如加载失败请改用源码安装。安装后同样需要重启 fcitx5（见下）。
+
+### 从源码安装（需要构建依赖）
+
+构建依赖（仅源码编译时需要）：
 
 ```bash
 sudo apt install libfcitx5core-dev fcitx5-modules-dev
@@ -82,14 +96,14 @@ sudo apt install libfcitx5core-dev fcitx5-modules-dev
 - `libfcitx5core-dev`：Fcitx5 头文件与 CMake 配置（自动带 `libfcitx5config-dev`、`libfcitx5utils-dev`）。
 - `fcitx5-modules-dev`：`testfrontend` 头文件与 CMake 接口，用于集成测试。
 
-### 安装到用户目录
+### 安装到用户目录（源码）
 
 ```bash
-cd ~/Workspace/fcitx5-umode
+cd /path/to/fcitx5-umode
 scripts/install.sh
 ```
 
-安装脚本会构建并安装到 `~/.local`（可用 `--prefix` 改前缀）：
+安装脚本会构建并安装到 `~/.local`（可用 `--prefix` 改前缀；两种安装方式最终文件布局相同）：
 
 ```text
 ~/.local/lib/fcitx5/libumode.so
@@ -112,6 +126,8 @@ scripts/uninstall.sh            # 保留 ~/.config/fcitx5/conf/umode.conf
 scripts/uninstall.sh --purge    # 同时删除配置
 ```
 
+预编译包解压目录内同样有 `uninstall.sh`，用法相同。
+
 卸载后同样重启 fcitx5 生效。
 
 ## 构建与测试
@@ -120,6 +136,12 @@ scripts/uninstall.sh --purge    # 同时删除配置
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 ctest --test-dir build --output-on-failure
+```
+
+打包预编译发布包（产物在 `dist/`，含 `.tar.gz` 与 `.sha256`）：
+
+```bash
+scripts/package_release.sh
 ```
 
 - `test_lookup`：查询核心单元测试（数据加载、拆字/笔画匹配与排序、分隔符、上限、缺失降级），无需显示。

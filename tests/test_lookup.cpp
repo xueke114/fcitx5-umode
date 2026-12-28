@@ -125,6 +125,9 @@ void testComponent(const umode::DataIndex &index) {
     auto da = index.query("longlonglong");
     CHECK(!da.empty() && da.front() == "龘", "longlonglong 第一个候选应为 龘");
 
+    // 橥（猪+木）：zhumu，其 IDS 带区域标注需正确解析。
+    CHECK(contains(index.query("zhumu"), "橥"), "zhumu 应包含 橥");
+
     // 懋（木矛木心）：mumaomuxin。
     auto mao = index.query("mumaomuxin");
     CHECK(!mao.empty() && mao.front() == "懋", "mumaomuxin 第一个候选应为 懋");

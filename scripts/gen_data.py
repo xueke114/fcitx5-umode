@@ -291,6 +291,11 @@ def parse_readings_from_unihan(unihan_zip: pathlib.Path) -> dict[str, tuple[str,
     return result
 
 
+def strip_ids_annotations(expr: str) -> str:
+    """去掉 cjkvi-ids 表达式中的区域标注（如 [G]、[GTJK]），仅保留 IDS 结构。"""
+    return re.sub(r"\[[^\]]*\]", "", expr)
+
+
 def parse_ids_tree(expr: str) -> tuple | str | None:
     """解析一条 IDS 表达式为嵌套元组（结构节点）或单字（叶子）。
 
@@ -355,7 +360,7 @@ class IdsDatabase:
                 char, expr = parts[1], parts[2]
                 if len(char) != 1 or char in self.nodes:
                     continue
-                tree = parse_ids_tree(expr)
+                tree = parse_ids_tree(strip_ids_annotations(expr))
                 if tree is not None:
                     self.nodes[char] = tree
 

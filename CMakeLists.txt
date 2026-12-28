@@ -12,7 +12,7 @@
 #   ctest --test-dir build --output-on-failure
 
 cmake_minimum_required(VERSION 3.16)
-project(fcitx5-umode VERSION 0.1.0 LANGUAGES CXX)
+project(fcitx5-umode VERSION 0.1.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

@@ -8,7 +8,7 @@
 
 ### 方式一：预编译发布包（普通用户推荐）
 
-到 [Releases](https://gitee.com/zheng-xueke/fcitx5-umode/releases) 下载对应架构的压缩包，解压后运行包内安装脚本即可。
+到 [Releases](https://github.com/xueke114/fcitx5-umode/releases) 下载对应架构的压缩包（访问 GitHub 不便时可用 [Gitee 镜像](https://gitee.com/zheng-xueke/fcitx5-umode/releases)），解压后运行包内安装脚本即可。
 
 ```bash
 tar xf fcitx5-umode-*-linux-x86_64.tar.gz
@@ -32,10 +32,12 @@ sudo apt install libfcitx5core-dev fcitx5-modules-dev
 在仓库目录运行安装脚本（会先自动构建）：
 
 ```bash
-git clone https://gitee.com/zheng-xueke/fcitx5-umode.git
+git clone https://github.com/xueke114/fcitx5-umode.git
 cd fcitx5-umode/scripts
 bash install.sh
 ```
+
+国内网络可将上面第一行换成 Gitee 镜像：`git clone https://gitee.com/zheng-xueke/fcitx5-umode.git`。
 
 ### 安装位置与生效（两种方式相同）
 
